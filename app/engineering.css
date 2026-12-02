@@ -83,6 +83,38 @@ html body .portfolio-shell .social-link { min-height: 48px; cursor: pointer; fon
 html body .portfolio-shell [role="status"] { display: block; min-height: 24px; margin-top: 16px; }
 html body .portfolio-shell :is(a,button,summary,input):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
 html body .portfolio-shell .site-header { border-radius: 4px; background: var(--nav); }
+
+/* Keep project media from creating implicit rows that stretch the copy column. */
+html body .portfolio-shell #projects .engineering-projects > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  align-items: start;
+  column-gap: clamp(28px, 5vw, 72px);
+  min-width: 0;
+}
+html body .portfolio-shell #projects .engineering-projects > article > .project-copy { grid-column: 1; grid-row: 1; min-width: 0; }
+html body .portfolio-shell #projects .engineering-projects > article .project-copy > h3 { margin: 0; font: 500 28px/1.2 var(--font-geist-sans); letter-spacing: -.01em; }
+html body .portfolio-shell #projects .engineering-projects > article .project-copy > p { margin: 16px 0 0; }
+html body .portfolio-shell #projects .engineering-projects > article .project-copy > small { display: block; margin-top: 16px; font-size: 14px; color: var(--muted); }
+html body .portfolio-shell #projects .engineering-projects > article .project-copy > .project-notes { margin-top: 26px; }
+html body .portfolio-shell #projects .engineering-projects > article .project-copy > a { display: inline-block; margin-top: 18px; text-decoration: underline; text-underline-offset: 4px; }
+html body .portfolio-shell #projects .engineering-projects > article > .project-cover {
+  grid-column: 2;
+  grid-row: 1;
+  width: 100%;
+  height: clamp(240px, 28vw, 420px);
+  min-height: 0;
+  margin: 0;
+  align-self: start;
+}
+html body .portfolio-shell #projects .engineering-projects > article > .tracking-study {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  min-width: 0;
+  margin-top: 32px;
+}
+html body .portfolio-shell #projects .project-kart > .project-cover { height: clamp(280px, 42vw, 560px); }
 @media(max-width:760px) {
   html body .portfolio-shell .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 120px; }
   html body .portfolio-shell .engineer-profile { display: block; width: min(100%, 360px); margin-inline: auto; }
@@ -96,4 +128,7 @@ html body .portfolio-shell .site-header { border-radius: 4px; background: var(--
   html body .portfolio-shell #projects .discovery-project-row { grid-template-columns: 1fr; gap: 10px; }
   html body .portfolio-shell .research-grid { grid-template-columns: 1fr; gap: 40px; }
   html body .portfolio-shell .research-card:last-child { margin-top: 0; }
+  html body .portfolio-shell #projects .engineering-projects > article { grid-template-columns: 1fr; }
+  html body .portfolio-shell #projects .engineering-projects > article > :is(.project-copy,.project-cover,.tracking-study) { grid-column: 1; grid-row: auto; }
+  html body .portfolio-shell #projects .engineering-projects > article > .project-cover { height: 320px; margin-top: 20px; }
 }
