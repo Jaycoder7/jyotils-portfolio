@@ -114,7 +114,7 @@ export default function Home() {
 
         <section className="content-section" id="projects">
           <h2 className="engineering-heading">Selected work</h2>
-          <article className="portfolio-narrative"><h3><a href="/engineering/discovery">AI gesture-control glove ↗</a></h3><p>ECE 1100 Discovery Project · Completed prototype</p></article>
+          <article className="portfolio-narrative discovery-project-row"><h3><a href="/engineering/discovery">AI gesture-control glove ↗</a></h3><p>ECE 1100 Discovery Project · Completed prototype</p></article>
           <div className="engineering-projects">
             {projects.map((project) => (
               <article key={project.title} className={project.title === 'Electric Go-Kart' ? 'project-kart' : project.title === 'Sun Tracking System' ? 'project-solar' : 'project-software'}>
