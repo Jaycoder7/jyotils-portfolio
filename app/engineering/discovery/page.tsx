@@ -61,7 +61,7 @@ export default function DiscoveryProject() {
         <a href="/projects/glove/training-final.png" target="_blank" rel="noreferrer">
           <Image src="/projects/glove/training-final.png" alt="Completed Edge Impulse training with 40 cycles, a 0.0011 learning rate, 91.7 percent validation accuracy and 0.35 loss" width={3584} height={2116} unoptimized />
         </a>
-        <figcaption>Completed training in Edge Impulse with a 20% validation split and the quantized int8 model selected. Open the screenshot to inspect the settings and confusion matrix.</figcaption>
+        <figcaption>Completed training in Edge Impulse with a 20% validation split and the quantized int8 model selected. The confusion matrix shows where the classifier still needs improvement.</figcaption>
       </figure>
       <figure className="glove-video">
         <video controls playsInline preload="metadata" poster="/projects/glove/completed-glove.jpeg">
