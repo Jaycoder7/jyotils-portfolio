@@ -1,0 +1,93 @@
+/* Scoped to the engineering portfolio. */
+html body .portfolio-shell {
+  --bg: #f4f6f7;
+  --ink: #1c2427;
+  --muted: #505d62;
+  --card: #e7ecee;
+  --line: #c4ced1;
+  --nav: #f4f6f7f5;
+  --bg-elevated: #fff;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+html[data-theme="dark"] body .portfolio-shell,
+html body [data-theme="dark"] .portfolio-shell {
+  --bg: #151c1f;
+  --ink: #edf2f3;
+  --muted: #afbdc2;
+  --card: #222c30;
+  --line: #48575e;
+  --nav: #151c1ff5;
+  --bg-elevated: #222c30;
+}
+html body .portfolio-shell .hero { grid-template-columns: minmax(0, 1fr) minmax(280px, 36%); gap: 32px; padding-block: 128px 64px; align-items: center; }
+html body .portfolio-shell .hero h1 { font-family: inherit; font-size: clamp(40px,5.6vw,72px); font-weight: 500; letter-spacing: -.022em; max-width: 800px; line-height: 1.08; text-wrap: balance; }
+html body .portfolio-shell .engineering-emphasis { font-style: normal; }
+html body .portfolio-shell .hero-kicker { text-transform: none; letter-spacing: 0; font: inherit; color: var(--muted); margin-bottom: 24px; }
+html body .portfolio-shell .hero-description { font-size: 18px; line-height: 1.6; max-width: 65ch; text-wrap: pretty; }
+html body .portfolio-shell .engineer-profile { background: transparent; color: var(--ink); padding: 0; }
+html body .portfolio-shell .profile-print { isolation: isolate; background: var(--bg); }
+html body .portfolio-shell .profile-print img {
+  mask-image: radial-gradient(ellipse 48% 57% at 50% 44%, #000 34%, #000b 56%, transparent 90%);
+}
+html body .portfolio-shell .profile-print span { bottom: 8px; left: 50%; transform: translateX(-50%); background: var(--bg); color: var(--ink); }
+html body .portfolio-shell .profile-signature,
+html body .portfolio-shell .profile-links { padding-inline: 16px; }
+html body .portfolio-shell .profile-signature { padding: 16px 0 8px; }
+html body .portfolio-shell .profile-signature strong { font: 500 18px/1.4 var(--font-geist-sans); letter-spacing: 0; }
+html body .portfolio-shell .profile-signature > span { display: none; }
+html body .portfolio-shell .profile-links { margin: 0; padding: 8px 0; border: 0; flex-wrap: wrap; }
+html body .portfolio-shell .profile-links a { min-height: 40px; display: inline-flex; align-items: center; text-decoration: underline; text-underline-offset: 4px; }
+html body .portfolio-shell .button { border-radius: 4px; box-shadow: none; font-weight: 500; min-height: 48px; }
+html body .portfolio-shell .button:hover { transform: none; }
+html body .portfolio-shell .engineering-heading,
+html body .portfolio-shell .portfolio-narrative h2 { font: 500 32px/1.2 var(--font-geist-sans); letter-spacing: -.01em; margin-bottom: 24px; }
+html body .portfolio-shell #projects .engineering-projects article { gap: 16px 48px; padding-block: 40px; }
+html body .portfolio-shell .engineering-projects article > h3 { font: 500 28px/1.2 var(--font-geist-sans); letter-spacing: -.01em; }
+html body .portfolio-shell .engineering-projects small { font-size: 14px; }
+html body .portfolio-shell .project-cover { position: relative; grid-column: 1 / -1; margin: 8px 0; height: clamp(280px,45vw,560px); background: transparent; }
+html body .portfolio-shell .project-cover img { object-fit: contain; mask-image: linear-gradient(to bottom, #000 84%, transparent); }
+html body .portfolio-shell .project-notes { max-width: 75ch; }
+html body .portfolio-shell .project-notes summary { min-height: 48px; padding: 12px 0; font-weight: 500; }
+html body .portfolio-shell p { line-height: 1.6; text-wrap: pretty; }
+html body .portfolio-shell .tracking-study { background: #163e34; }
+html body .portfolio-shell .tracking-study output { font-variant-numeric: tabular-nums; min-width: 4ch; }
+html body .portfolio-shell .research-grid { grid-template-columns: 1fr 1.5fr; gap: 64px; align-items: start; }
+html body .portfolio-shell .research-card { border: 0; border-radius: 0; min-height: 0; padding: 0; background: transparent; }
+html body .portfolio-shell .research-card:last-child { margin-top: 64px; }
+html body .portfolio-shell #projects .engineering-projects article { border-top: 0; padding-block: 56px; }
+html body .portfolio-shell .engineering-projects { border-bottom: 0; }
+html body .portfolio-shell #projects .project-solar { grid-template-columns: 1fr 1.3fr; }
+html body .portfolio-shell #projects .project-solar > :is(h3,p,small) { grid-column: 1; }
+html body .portfolio-shell #projects .project-solar > .project-cover { grid-column: 2; grid-row: 1 / 4; height: 420px; margin: 0; }
+html body .portfolio-shell #projects .project-kart > .project-cover { height: clamp(400px,65vw,720px); }
+html body .portfolio-shell .project-kart .project-cover img { object-fit: contain; }
+html body .portfolio-shell .build-photos a { background: transparent; }
+html body .portfolio-shell .research-year { border-radius: 0; background: none; color: var(--muted); padding: 0; font: inherit; }
+html body .portfolio-shell .research-place { margin-top: 32px; }
+html body .portfolio-shell :is(.experience-period,.research-place,.tag-row > span) { font-family: inherit; font-size: 12px; letter-spacing: 0; }
+html body .portfolio-shell .experience-row:hover { padding-inline: 12px; }
+html body .portfolio-shell .research-card:hover { transform: none; box-shadow: none; }
+html body .portfolio-shell .contact-section { background: transparent; color: var(--ink); padding: 48px 0; border-radius: 0; text-align: left; }
+html body .portfolio-shell .contact-section h2 { font: 500 40px/1.1 var(--font-geist-sans); letter-spacing: -.01em; }
+html body .portfolio-shell .contact-section > p { margin-inline: 0; overflow-wrap: anywhere; }
+html body .portfolio-shell .contact-actions { justify-content: flex-start; flex-wrap: wrap; gap: 24px; }
+html body .portfolio-shell .social-link { min-height: 48px; cursor: pointer; font-weight: 500; }
+html body .portfolio-shell [role="status"] { display: block; min-height: 24px; margin-top: 16px; }
+html body .portfolio-shell :is(a,button,summary,input):focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+html body .portfolio-shell .site-header { border-radius: 4px; background: var(--nav); }
+@media(max-width:760px) {
+  html body .portfolio-shell .hero { grid-template-columns: 1fr; gap: 32px; padding-top: 120px; }
+  html body .portfolio-shell .engineer-profile { display: block; width: min(100%, 360px); margin-inline: auto; }
+  html body .portfolio-shell .profile-print { width: 100%; }
+  html body .portfolio-shell .profile-signature { padding-top: 0; }
+  html body .portfolio-shell #projects .engineering-projects article { grid-template-columns: 1fr; }
+  html body .portfolio-shell .engineering-projects article > :is(small,a) { grid-column: 1; }
+  html body .portfolio-shell .profile-links { gap: 0 16px; }
+  html body .portfolio-shell #projects .project-solar { grid-template-columns: 1fr; }
+  html body .portfolio-shell #projects .project-solar > .project-cover { grid-column: 1; grid-row: auto; height: 340px; }
+  html body .portfolio-shell .research-grid { grid-template-columns: 1fr; gap: 40px; }
+  html body .portfolio-shell .research-card:last-child { margin-top: 0; }
+}

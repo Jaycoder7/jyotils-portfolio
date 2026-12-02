@@ -74,7 +74,6 @@ const research = [
   { year: '2022 - 2023', title: 'Electric Vehicle Environmental Impact', place: 'AP Research', description: 'Primary research comparing Georgia EV-owner perceptions with empirical emissions data, including survey design, carbon calculations, and statistical analysis.', tags: ['Primary Research', 'Statistics', 'Climate Tech'], href: '/Research_EV.pdf' },
 ];
 
-const marqueeItems = ['FULL-STACK DEVELOPMENT', 'ROBOTICS', 'DATA + RESEARCH', 'PRODUCT THINKING'];
 
 
 export default function Home() {
@@ -93,7 +92,6 @@ export default function Home() {
       <main>
         <section className="hero" id="top">
           <div className="hero-copy">
-            <p className="hero-kicker">Georgia Tech · Computer Engineering</p>
             <h1>Build software,<span className="engineering-emphasis"> mess with hardware.</span></h1>
             <p className="hero-description">I’m Jyotil Agrawal, a Computer Engineering student at Georgia Tech. I like finding things to build, from a campus exploration game to a system that follows the sun. This is where I keep track of what I’ve worked on and what each project taught me.</p>
             <div className="hero-actions">
@@ -113,21 +111,27 @@ export default function Home() {
           </aside>
         </section>
 
-        <div className="marquee" aria-hidden="true"><div className="marquee-track">
-          {Array.from({ length: 4 }, (_, loop) => marqueeItems.map((item) => (
-            <span className="marquee-item" key={`${loop}-${item}`}>{item}<i /></span>
-          )))}
-        </div></div>
 
         <section className="content-section" id="projects">
           <h2 className="engineering-heading">Selected work</h2>
-          <article className="portfolio-narrative"><h3><a href="/engineering/discovery">AI gesture-control glove ↗</a></h3><p>ECE 1100 Discovery Project · In progress</p></article>
+          <article className="portfolio-narrative"><h3><a href="/engineering/discovery">AI gesture-control glove ↗</a></h3><p>ECE 1100 Discovery Project · Completed prototype</p></article>
           <div className="engineering-projects">
             {projects.map((project) => (
-              <article key={project.title}>
+              <article key={project.title} className={project.title === 'Electric Go-Kart' ? 'project-kart' : project.title === 'Sun Tracking System' ? 'project-solar' : 'project-software'}>
                 <h3>{project.title}</h3>
                 <p>{project.description}</p>
                 <small>{project.tags.join(' · ')}</small>
+                {buildPhotos[project.title] && (
+                  <figure className="project-cover">
+                    <Image
+                      src={`/projects/build-photos/${buildPhotos[project.title][0][0]}-Photo-${buildPhotos[project.title][0][0]}.jpg`}
+                      alt={buildPhotos[project.title][0][1]}
+                      fill
+                      sizes="(max-width: 760px) 90vw, 700px"
+                      quality={95}
+                    />
+                  </figure>
+                )}
                 <details className="project-notes">
                   <summary>Read project write-up<span className="sr-only"> for {project.title}</span></summary>
                   <h4>The problem</h4><p>{projectNotes[project.title].problem}</p>
